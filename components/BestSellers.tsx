@@ -4,16 +4,13 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import EcommerceProductCard from "@/components/shadcn-space/card/card-17";
+import type { Product } from "@/components/shadcn-space/card/card-17";
+
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
-type Product = {
-  _id: string;
-  name: string;
-  description: string;
-  price: number;
-  image: string;
-  category: string;
-  stock: number;
+type ApiProduct = Omit<Product, "images"> & {
+  images?: string[];
+  image?: string;
 };
 
 export default function BestSellers() {
@@ -29,9 +26,14 @@ export default function BestSellers() {
           throw new Error("Impossible de récupérer les produits");
         }
 
-        const data = await response.json();
+        const data: { products?: ApiProduct[] } = await response.json();
 
-        setProducts(data.products || []);
+        setProducts(
+          (data.products ?? []).map(({ images, image, ...product }) => ({
+            ...product,
+            images: images?.length ? images : image ? [image] : [],
+          })),
+        );
       } catch (error) {
         console.error("Best sellers error:", error);
       } finally {

@@ -4,17 +4,13 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import EcommerceProductCard from "@/components/shadcn-space/card/card-17";
+import type { Product } from "@/components/shadcn-space/card/card-17";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
-type Product = {
-  _id: string;
-  name: string;
-  description: string;
-  price: number;
-  image: string;
-  category: string;
-  stock: number;
+type ApiProduct = Omit<Product, "images"> & {
+  images?: string[];
+  image?: string;
 };
 
 export default function NewArrivals() {
@@ -30,12 +26,18 @@ export default function NewArrivals() {
           throw new Error("Impossible de récupérer les produits");
         }
 
-        const data = await response.json();
+        const data: { products?: ApiProduct[] } | ApiProduct[] =
+          await response.json();
         const fetchedProducts = Array.isArray(data)
           ? data
-          : data.products || [];
+          : data.products ?? [];
 
-        setProducts(fetchedProducts);
+        setProducts(
+          fetchedProducts.map(({ images, image, ...product }) => ({
+            ...product,
+            images: images?.length ? images : image ? [image] : [],
+          })),
+        );
       } catch (error) {
         console.error("Products fetch error:", error);
       } finally {
