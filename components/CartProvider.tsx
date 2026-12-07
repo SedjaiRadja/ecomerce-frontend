@@ -9,16 +9,21 @@ import {
   type ReactNode,
 } from "react";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
+const API_URL = process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, "");
 
-type CartProduct = {
+type CartProductData = {
   _id: string;
   name: string;
   description: string;
   price: number;
-  image: string;
+  image?: string;
+  images?: string[];
   category: string;
   stock: number;
+};
+
+type CartProduct = Omit<CartProductData, "image"> & {
+  image: string;
 };
 
 type CartItem = {
@@ -27,11 +32,36 @@ type CartItem = {
   _id?: string;
 };
 
+type CartResponse = Omit<Cart, "items"> & {
+  items: Array<{
+    product: CartProductData | string;
+    quantity: number;
+    _id?: string;
+  }>;
+};
+
 type Cart = {
   _id: string;
   user: string;
   items: CartItem[];
 };
+
+const normalizeCart = (cart: CartResponse): Cart => ({
+  ...cart,
+  items: cart.items.map((item): CartItem => {
+    if (typeof item.product === "string") {
+      return { ...item, product: item.product };
+    }
+
+    return {
+      ...item,
+      product: {
+        ...item.product,
+        image: item.product.image || item.product.images?.[0] || "",
+      },
+    };
+  }),
+});
 
 export type CartUpdatedDetail = {
   count: number;
@@ -99,9 +129,8 @@ export default function CartProvider({ children }: { children: ReactNode }) {
         throw new Error("Impossible de récupérer le panier");
       }
 
-      const data: Cart = await response.json();
-
-      setCart(data);
+      const data: CartResponse = await response.json();
+      setCart(normalizeCart(data));
     } catch (err) {
       console.error("Cart fetch error:", err);
 
@@ -138,10 +167,10 @@ export default function CartProvider({ children }: { children: ReactNode }) {
           throw new Error("Impossible de récupérer le panier");
         }
 
-        const data: Cart = await response.json();
+        const data: CartResponse = await response.json();
 
         if (!cancelled) {
-          setCart(data);
+          setCart(normalizeCart(data));
         }
       } catch (err) {
         if (cancelled) return;
@@ -171,18 +200,6 @@ export default function CartProvider({ children }: { children: ReactNode }) {
     try {
       setLoading(true);
       setError(null);
-      console.log("CART REQUEST:", {
-        productId,
-        quantity,
-        typeOfProductId: typeof productId,
-        typeOfQuantity: typeof quantity,
-      });
-      console.log("FINAL CART REQUEST:", {
-  productId,
-  quantity,
-  productIdType: typeof productId,
-  quantityType: typeof quantity,
-});
       const response = await fetch(`${API_URL}/api/cart`, {
         method: "POST",
         headers: {
@@ -200,11 +217,11 @@ export default function CartProvider({ children }: { children: ReactNode }) {
 
         throw new Error(message || "Impossible d'ajouter le produit au panier");
       }
-      const data: { cart: Cart } = await response.json();
-      console.log("CART AFTER ADD:", data.cart);
+      const data: { cart: CartResponse } = await response.json();
 
-      setCart(data.cart);
-      dispatchCartUpdated(data.cart.items);
+      const cart = normalizeCart(data.cart);
+      setCart(cart);
+      dispatchCartUpdated(cart.items);
     } catch (err) {
       console.error("Add to cart error:", err);
 
@@ -254,10 +271,11 @@ export default function CartProvider({ children }: { children: ReactNode }) {
         throw new Error(message || "Impossible de modifier la quantité");
       }
 
-      const data: { cart: Cart } = await response.json();
+      const data: { cart: CartResponse } = await response.json();
 
-      setCart(data.cart);
-      dispatchCartUpdated(data.cart.items);
+      const cart = normalizeCart(data.cart);
+      setCart(cart);
+      dispatchCartUpdated(cart.items);
     } catch (err) {
       console.error("Update cart error:", err);
 
@@ -296,10 +314,11 @@ export default function CartProvider({ children }: { children: ReactNode }) {
         throw new Error(message || "Impossible de supprimer le produit");
       }
 
-      const data: { cart: Cart } = await response.json();
+      const data: { cart: CartResponse } = await response.json();
 
-      setCart(data.cart);
-      dispatchCartUpdated(data.cart.items);
+      const cart = normalizeCart(data.cart);
+      setCart(cart);
+      dispatchCartUpdated(cart.items);
     } catch (err) {
       console.error("Remove cart item error:", err);
 
@@ -338,10 +357,11 @@ export default function CartProvider({ children }: { children: ReactNode }) {
         throw new Error(message || "Impossible de vider le panier");
       }
 
-      const data: { cart: Cart } = await response.json();
+      const data: { cart: CartResponse } = await response.json();
 
-      setCart(data.cart);
-      dispatchCartUpdated(data.cart.items);
+      const cart = normalizeCart(data.cart);
+      setCart(cart);
+      dispatchCartUpdated(cart.items);
     } catch (err) {
       console.error("Clear cart error:", err);
 

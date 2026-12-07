@@ -1,10 +1,9 @@
-
 "use client";
 
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Heart, ShoppingBag } from "lucide-react";
+import { ArrowUpRight, ShoppingBag } from "lucide-react";
 import { useCart } from "@/components/CartProvider";
 
 export type ProductCardProduct = {
@@ -31,7 +30,6 @@ export default function EcommerceProductCard({
 }: EcommerceProductCardProps) {
   const { addToCart } = useCart();
 
-  const [isFavorite, setIsFavorite] = useState(false);
   const [adding, setAdding] = useState(false);
   const [added, setAdded] = useState(false);
   const [error, setError] = useState("");
@@ -102,24 +100,6 @@ export default function EcommerceProductCard({
           </span>
         )}
 
-        <button
-          type="button"
-          onClick={() => setIsFavorite((previous) => !previous)}
-          aria-label={
-            isFavorite ? "Retirer des favoris" : "Ajouter aux favoris"
-          }
-          aria-pressed={isFavorite}
-          className={`absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full border border-[#E8E2D9] bg-white/95 sm:right-3 sm:top-3 sm:h-8 sm:w-8 ${
-            isFavorite ? "text-[#B49A78]" : "text-[#777168]"
-          }`}
-        >
-          <Heart
-            size={14}
-            strokeWidth={1.5}
-            fill={isFavorite ? "currentColor" : "none"}
-          />
-        </button>
-
         <Link
           href={`/products/${product._id}`}
           aria-label={`Voir ${product.name}`}
@@ -156,37 +136,39 @@ export default function EcommerceProductCard({
         </p>
       </div>
 
-      {/* Bouton aligné en bas de chaque carte */}
-      <button
-        type="button"
-        onClick={handleAddToCart}
-        disabled={outOfStock || adding}
-        className={`mt-auto flex min-h-9 w-full items-center justify-center gap-1.5 px-1.5 py-2 text-[8px] font-medium uppercase tracking-[0.08em] text-white transition-colors sm:gap-2 sm:text-[9px] sm:tracking-[0.1em] ${
-          added
-            ? "bg-[#52745B]"
-            : outOfStock || adding
-              ? "cursor-not-allowed bg-[#8C8174]"
-              : "bg-[#292722] hover:bg-[#444039]"
-        }`}
-      >
-        <ShoppingBag size={12} strokeWidth={1.5} />
+      {/* Bouton avec espace intérieur */}
+      <div className="mx-2 mt-auto pb-4 sm:mx-3 sm:pb-5">
+        <button
+          type="button"
+          onClick={handleAddToCart}
+          disabled={outOfStock || adding}
+          className={`flex min-h-9 w-full items-center justify-center gap-1.5 px-1.5 py-2 text-[7px] font-medium uppercase tracking-[0.08em] text-white transition-colors sm:gap-2 sm:text-[8px] sm:tracking-[0.1em] ${
+            added
+              ? "bg-[#52745B]"
+              : outOfStock || adding
+                ? "cursor-not-allowed bg-[#8C8174]"
+                : "bg-[#292722] hover:bg-[#444039]"
+          }`}
+        >
+          <ShoppingBag size={12} strokeWidth={1.5} />
 
-        <span>
-          {outOfStock
-            ? "Indisponible"
-            : adding
-              ? "Ajout..."
-              : added
-                ? "Ajouté au panier"
-                : "Ajouter au panier"}
-        </span>
-      </button>
+          <span>
+            {outOfStock
+              ? "Indisponible"
+              : adding
+                ? "Ajout..."
+                : added
+                  ? "Ajouté au panier"
+                  : "Ajouter au panier"}
+          </span>
+        </button>
 
-      {error && (
-        <p role="alert" className="px-2 py-1 text-center text-[9px] text-red-600">
-          {error}
-        </p>
-      )}
+        {error && (
+          <p role="alert" className="pt-2 text-center text-[9px] text-red-600">
+            {error}
+          </p>
+        )}
+      </div>
     </article>
   );
 }

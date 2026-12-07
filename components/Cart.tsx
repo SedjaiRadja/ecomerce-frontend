@@ -402,6 +402,42 @@ export default function Cart() {
               Total de la commande
             </h2>
 
+            {/* PRODUCTS IN SUMMARY */}
+            <div className="mt-6 space-y-4 border-b border-black/10 pb-6">
+              {cart.items.map((item) => (
+                <div key={item.product._id} className="flex items-center gap-3">
+                  <div className="relative h-16 w-12 shrink-0 overflow-hidden bg-[#EAE7E2]">
+                    {item.product.image && (
+                      <Image
+                        src={item.product.image}
+                        alt={item.product.name}
+                        fill
+                        sizes="48px"
+                        className="object-cover"
+                      />
+                    )}
+                  </div>
+
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate font-inter text-[10px] uppercase tracking-wide text-black">
+                      {item.product.name}
+                    </p>
+
+                    <p className="mt-1 font-inter text-[9px] text-black/40">
+                      Quantité : {item.quantity}
+                    </p>
+                  </div>
+
+                  <p className="shrink-0 font-inter text-[10px]">
+                    {(item.product.price * item.quantity).toLocaleString(
+                      "fr-FR",
+                    )}{" "}
+                    DA
+                  </p>
+                </div>
+              ))}
+            </div>
+
             <div className="mt-7 space-y-4 border-b border-black/10 pb-6">
               <div className="flex items-center justify-between">
                 <span className="font-inter text-[10px] uppercase tracking-[0.12em] text-black/50">

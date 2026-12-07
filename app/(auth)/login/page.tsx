@@ -75,8 +75,8 @@ export default function LoginPage() {
 
             <p className="mt-12 max-w-md font-inter text-lg font-light leading-9 text-[#292722]/65 xl:text-xl">
               Votre espace personnel pour retrouver vos commandes,
-              découvrir vos pièces favorites et profiter pleinement
-              de l&apos;univers ALLURE.
+              découvrir l&apos;univers ALLURE et profiter pleinement de votre
+              espace personnel.
             </p>
 
             <p className="mt-8 font-inter text-[10px] uppercase tracking-[0.25em] text-[#292722]/40">

@@ -215,7 +215,6 @@ export default function CartPage() {
                 }
 
                 const product = item.product;
-
                 const itemTotal = product.price * item.quantity;
 
                 return (
@@ -229,13 +228,18 @@ export default function CartPage() {
                       href={`/products/${product._id}`}
                       className="group relative block h-32 w-24 shrink-0 overflow-hidden bg-[#C8C5C0] sm:h-44 sm:w-32"
                     >
-                      <Image
-                        src={product.image}
-                        alt={product.name}
-                        fill
-                        sizes="(max-width: 640px) 96px, 128px"
-                        className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                      />
+                      {product.image ? (
+                        <Image
+                          src={product.image}
+                          alt={product.name}
+                          fill
+                          className="object-cover"
+                        />
+                      ) : (
+                        <div className="flex h-full w-full items-center justify-center text-gray-500">
+                          Image indisponible
+                        </div>
+                      )}
                     </Link>
 
                     {/* INFO */}

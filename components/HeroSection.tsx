@@ -48,15 +48,15 @@ const HeroSection = () => {
           </div>
         </div>
 
-        <div className="absolute bottom-28 left-6 sm:bottom-32 sm:left-10 lg:bottom-32 lg:left-16">
-          <p className="max-w-xs font-playfair text-xl font-medium leading-tight text-charcoal/75 sm:text-2xl lg:text-3xl">
+        <div className="absolute left-6 top-[calc(50%_+_30vw)] sm:left-10 md:top-[calc(50%_+_18vw)] lg:left-16">
+          <p className="max-w-xs font-playfair text-lg font-medium leading-tight text-charcoal/75 sm:text-xl lg:text-2xl">
             L’élégance au quotidien.
           </p>
         </div>
 
-        <div className="absolute bottom-6 left-6 sm:bottom-8 sm:left-10 lg:bottom-10 lg:left-16">
+        <div className="absolute bottom-[3vh] left-6 sm:left-10 lg:left-16">
           <Link
-            href="/collections"
+            href="/products"
             className="group relative inline-flex items-center pl-6 pr-2 py-4 font-inter text-sm tracking-[0.04em] text-charcoal"
           >
             {/* Outer circle */}

@@ -1,31 +1,84 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 
 export default function AboutPage() {
   return (
-    <main className="bg-[#E8E5E0]">
-      {/* Our Story */}
-      <section className="bg-[#D9D6D1]">
-        <div className="mx-auto grid max-w-screen-xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8 lg:py-24">
-          {/* Content */}
-          <div className="font-light text-black/60">
-            <p className="mb-4 font-inter text-[10px] uppercase tracking-[0.32em] text-black/40 sm:text-[11px]">
-              À propos d&apos;Allure
-            </p>
+    <main className="min-h-screen overflow-hidden bg-[#F8F6F2] text-[#292722]">
+      {/* HERO */}
+      <section className="relative border-b border-[#E8E2D9] px-5 pb-14 pt-20 sm:px-10 sm:pb-20 sm:pt-28 lg:px-16 lg:pt-32">
+        <div className="absolute right-[8%] top-16 hidden h-32 w-32 rounded-full border border-[#B49A78]/30 lg:block" />
+        <div className="absolute right-[11%] top-[4.7rem] hidden h-20 w-20 rounded-full border border-[#B49A78]/20 lg:block" />
 
-            <h2 className="mb-8 max-w-xl font-playfair text-4xl font-light uppercase leading-[1.15] tracking-[0.07em] text-black sm:text-5xl lg:text-[54px]">
+        <div className="relative mx-auto max-w-7xl">
+          <div className="mb-12 flex items-center gap-3">
+            <span className="h-px w-8 bg-[#B49A78]" />
+            <span className="font-inter text-[10px] uppercase tracking-[0.35em] text-[#777168]">
+              The Allure Story
+            </span>
+          </div>
+
+          <div className="grid items-end gap-8 lg:grid-cols-[1.4fr_0.6fr]">
+            <div>
+              <h1 className="font-playfair text-[clamp(3.5rem,9vw,8rem)] leading-[0.92] tracking-[-0.055em]">
+                Beyond
+                <br />
+                <span className="italic text-[#B49A78]">the ordinary.</span>
+              </h1>
+
+              <div className="mt-9 flex items-start gap-4 sm:ml-[30%] sm:mt-12">
+                <ArrowDownRight
+                  size={25}
+                  strokeWidth={1}
+                  className="mt-1 shrink-0 text-[#B49A78]"
+                />
+                <p className="max-w-sm font-inter text-sm leading-7 text-[#777168]">
+                  Discover the vision behind Allure, where timeless elegance
+                  meets the beauty of everyday simplicity.
+                </p>
+              </div>
+            </div>
+
+            <div className="hidden pb-2 lg:block">
+              <p className="border-l border-[#B49A78] pl-5 font-playfair text-2xl italic leading-relaxed text-[#777168]">
+                Elegance is found
+                <br />
+                in every detail.
+              </p>
+              <p className="mt-6 pl-5 font-inter text-[9px] uppercase tracking-[0.3em] text-[#999187]">
+                A vision. A feeling. Allure.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-16 flex items-center justify-between border-t border-[#E8E2D9] pt-5 font-inter text-[9px] uppercase tracking-[0.25em] text-[#999187] sm:mt-20">
+            <span>01 — Our story</span>
+            <span>Est. Allure</span>
+          </div>
+        </div>
+      </section>
+
+      {/* OUR STORY */}
+      <section className="px-5 py-16 sm:px-10 sm:py-24 lg:px-16">
+        <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[1fr_1fr] lg:gap-24">
+          {/* CONTENT */}
+          <div>
+            <span className="font-inter text-[9px] uppercase tracking-[0.3em] text-[#B49A78]">
+              À propos d&apos;Allure
+            </span>
+
+            <h2 className="mt-5 font-playfair text-4xl leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
               L&apos;élégance
               <br />
-              dans chaque détail.
+              <span className="italic text-[#B49A78]">dans chaque détail.</span>
             </h2>
 
-            <div className="max-w-xl space-y-6">
-              <p className="font-inter text-sm leading-7 text-black/60 lg:text-[15px] lg:leading-8">
+            <div className="mt-8 max-w-xl space-y-6 font-inter text-sm leading-7 text-[#777168] lg:text-[15px] lg:leading-8">
+              <p>
                 Allure est née d&apos;une vision simple : proposer une mode
                 élégante, contemporaine et facile à porter au quotidien.
               </p>
 
-              <p className="font-inter text-sm leading-7 text-black/60 lg:text-[15px] lg:leading-8">
+              <p>
                 Chaque pièce est sélectionnée avec attention pour son style, sa
                 qualité et sa capacité à traverser les tendances. Nous croyons
                 que le véritable style se trouve dans la simplicité, les détails
@@ -33,44 +86,41 @@ export default function AboutPage() {
                 une pièce qui nous ressemble.
               </p>
 
-              <p className="font-inter text-sm leading-7 text-black/60 lg:text-[15px] lg:leading-8">
+              <p>
                 Plus qu&apos;une collection, Allure représente un univers pensé
                 autour d&apos;une esthétique intemporelle et raffinée.
               </p>
             </div>
 
-            {/* Values */}
-            <div className="mt-10 border-t border-black/15 pt-6">
-              <div className="grid grid-cols-1 gap-7 sm:grid-cols-3 sm:gap-6 lg:gap-10">
-                {/* Qualité */}
+            {/* VALUES */}
+            <div className="mt-12 border-t border-[#E8E2D9] pt-7">
+              <div className="grid grid-cols-1 gap-7 sm:grid-cols-3 sm:gap-5">
                 <div>
-                  <p className="mb-2 font-inter text-[11px] uppercase tracking-[0.18em] text-black sm:text-[12px] lg:text-[13px]">
-                    Qualité
-                  </p>
-
-                  <p className="font-inter text-[11px] leading-6 text-black/45 sm:text-[12px] lg:text-[13px]">
+                  <span className="font-inter text-[9px] tracking-[0.2em] text-[#B49A78]">
+                    01
+                  </span>
+                  <h3 className="mt-3 font-playfair text-xl">Qualité</h3>
+                  <p className="mt-2 font-inter text-xs leading-6 text-[#777168]">
                     Des pièces choisies avec soin.
                   </p>
                 </div>
 
-                {/* Simplicité */}
                 <div>
-                  <p className="mb-2 font-inter text-[11px] uppercase tracking-[0.18em] text-black sm:text-[12px] lg:text-[13px]">
-                    Simplicité
-                  </p>
-
-                  <p className="font-inter text-[11px] leading-6 text-black/45 sm:text-[12px] lg:text-[13px]">
+                  <span className="font-inter text-[9px] tracking-[0.2em] text-[#B49A78]">
+                    02
+                  </span>
+                  <h3 className="mt-3 font-playfair text-xl">Simplicité</h3>
+                  <p className="mt-2 font-inter text-xs leading-6 text-[#777168]">
                     Une esthétique moderne et épurée.
                   </p>
                 </div>
 
-                {/* Intemporalité */}
                 <div>
-                  <p className="mb-2 font-inter text-[11px] uppercase tracking-[0.18em] text-black sm:text-[12px] lg:text-[13px]">
-                    Intemporalité
-                  </p>
-
-                  <p className="font-inter text-[11px] leading-6 text-black/45 sm:text-[12px] lg:text-[13px]">
+                  <span className="font-inter text-[9px] tracking-[0.2em] text-[#B49A78]">
+                    03
+                  </span>
+                  <h3 className="mt-3 font-playfair text-xl">Intemporalité</h3>
+                  <p className="mt-2 font-inter text-xs leading-6 text-[#777168]">
                     Un style pensé pour durer.
                   </p>
                 </div>
@@ -78,72 +128,108 @@ export default function AboutPage() {
             </div>
           </div>
 
-          {/* Images */}
-          <div className="grid grid-cols-2 gap-2">
+          {/* IMAGES */}
+          <div className="relative grid grid-cols-2 items-start gap-3 sm:gap-4">
             <div className="overflow-hidden">
               <img
                 src="/images/about-1.jpg"
                 alt="Collection Allure"
-                className="h-full w-full object-cover transition duration-700 hover:scale-105"
+                className="aspect-[3/4] w-full object-cover transition-transform duration-700 hover:scale-105"
               />
+              <p className="mt-3 font-inter text-[9px] uppercase tracking-[0.2em] text-[#999187]">
+                The art of simplicity
+              </p>
             </div>
 
-            <div className="mt-10 overflow-hidden sm:mt-16">
+            <div className="mt-12 overflow-hidden sm:mt-20">
               <img
                 src="/images/about-2.jpg"
                 alt="Univers Allure"
-                className="h-full w-full object-cover transition duration-700 hover:scale-105"
+                className="aspect-[3/4] w-full object-cover transition-transform duration-700 hover:scale-105"
               />
+              <p className="mt-3 font-inter text-[9px] uppercase tracking-[0.2em] text-[#999187]">
+                Timeless elegance
+              </p>
             </div>
+
+            <div className="absolute -bottom-7 right-0 hidden h-20 w-20 rounded-full border border-[#B49A78]/30 sm:block" />
           </div>
         </div>
       </section>
 
-      {/* Philosophy */}
-      <section className="border-t border-black/10 bg-[#C8C5C0]">
-        <div className="mx-auto max-w-screen-xl px-4 py-16 text-center sm:px-6 lg:px-8 lg:py-20">
-          <p className="font-inter text-[9px] uppercase tracking-[0.3em] text-black/40 sm:text-[10px]">
-            Notre philosophie
-          </p>
+      {/* PHILOSOPHY */}
+      <section className="border-y border-[#E8E2D9] bg-[#F1EDE6] px-5 py-20 sm:px-10 sm:py-24 lg:px-16">
+        <div className="mx-auto max-w-7xl text-center">
+          <div className="mb-7 flex items-center justify-center gap-3">
+            <span className="h-px w-7 bg-[#B49A78]" />
+            <span className="font-inter text-[9px] uppercase tracking-[0.3em] text-[#B49A78]">
+              Notre philosophie
+            </span>
+            <span className="h-px w-7 bg-[#B49A78]" />
+          </div>
 
-          <h2 className="mx-auto mt-4 max-w-3xl font-playfair text-2xl font-light uppercase tracking-[0.1em] text-black sm:text-3xl lg:text-4xl">
+          <h2 className="mx-auto max-w-3xl font-playfair text-3xl leading-tight tracking-tight sm:text-5xl lg:text-6xl">
             Des pièces qui restent,
             <br />
-            au-delà des tendances.
+            <span className="italic text-[#B49A78]">
+              au-delà des tendances.
+            </span>
           </h2>
 
-          <p className="mx-auto mt-6 max-w-xl font-inter text-xs leading-6 text-black/55 sm:text-sm sm:leading-7">
+          <p className="mx-auto mt-7 max-w-xl font-inter text-xs leading-7 text-[#777168] sm:text-sm sm:leading-8">
             Allure privilégie une esthétique intemporelle, des silhouettes
             élégantes et des pièces faciles à intégrer à votre quotidien.
           </p>
+
+          <div className="mx-auto mt-10 h-px w-12 bg-[#B49A78]" />
         </div>
       </section>
 
       {/* CTA */}
-      <section className="bg-[#E8E5E0]">
-        <div className="mx-auto flex max-w-screen-xl flex-col items-center justify-between gap-6 px-4 py-14 sm:px-6 md:flex-row lg:px-8">
+      <section className="px-5 py-16 sm:px-10 sm:py-20 lg:px-16">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 border-b border-[#E8E2D9] pb-12 sm:flex-row sm:items-center">
           <div>
-            <p className="font-inter text-[9px] uppercase tracking-[0.3em] text-black/40 sm:text-[10px]">
+            <span className="font-inter text-[9px] uppercase tracking-[0.3em] text-[#B49A78]">
               Découvrez Allure
-            </p>
+            </span>
 
-            <h2 className="mt-2 font-playfair text-xl font-light uppercase tracking-[0.1em] text-black sm:text-2xl">
-              Votre prochaine pièce vous attend.
+            <h2 className="mt-4 font-playfair text-3xl tracking-tight sm:text-4xl">
+              Votre prochaine pièce
+              <br />
+              <span className="italic text-[#B49A78]">vous attend.</span>
             </h2>
           </div>
 
           <Link
             href="/products"
-            className="group flex items-center gap-2 border-b border-black pb-2 font-inter text-[9px] uppercase tracking-[0.2em] text-black"
+            className="group flex items-center gap-3 border border-[#B49A78] px-6 py-4 font-inter text-[10px] uppercase tracking-[0.2em] transition-colors duration-300 hover:bg-[#B49A78] hover:text-white"
           >
             Voir la collection
             <ArrowUpRight
-              className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-              strokeWidth={1.2}
+              size={15}
+              strokeWidth={1.3}
+              className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
             />
           </Link>
         </div>
       </section>
+
+      {/* SIGNATURE */}
+      <footer className="px-5 pb-16 pt-8 text-center sm:pb-20">
+        <p className="font-inter text-[9px] uppercase tracking-[0.35em] text-[#999187]">
+          The essence of Allure
+        </p>
+
+        <p className="mt-5 font-playfair text-4xl tracking-tight sm:text-6xl">
+          Simply <span className="italic text-[#B49A78]">timeless.</span>
+        </p>
+
+        <div className="mx-auto mt-7 h-px w-12 bg-[#B49A78]" />
+
+        <p className="mt-5 font-inter text-[9px] uppercase tracking-[0.25em] text-[#999187]">
+          Made for the way you feel.
+        </p>
+      </footer>
     </main>
   );
 }

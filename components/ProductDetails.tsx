@@ -6,7 +6,6 @@ import { useState } from "react";
 import {
   ArrowLeft,
   ArrowUpRight,
-  Heart,
   Minus,
   Plus,
   ShoppingBag,
@@ -18,7 +17,8 @@ type Product = {
   name: string;
   description: string;
   price: number;
-  image: string;
+  image?: string | null;
+  images?: (string | null)[] | null;
   category: string;
   stock: number;
 };
@@ -29,13 +29,30 @@ type ProductDetailsProps = {
 
 export default function ProductDetails({ product }: ProductDetailsProps) {
   const [quantity, setQuantity] = useState(1);
-  const [isFavorite, setIsFavorite] = useState(false);
   const [isAddingToCart, setIsAddingToCart] = useState(false);
   const [cartMessage, setCartMessage] = useState("");
   const [cartError, setCartError] = useState("");
-  const images = [product.image, product.image, product.image, product.image];
   const { addToCart } = useCart();
-  const [selectedImage, setSelectedImage] = useState(product.image);
+  const [imageSelection, setImageSelection] = useState({
+    productId: product._id,
+    index: 0,
+  });
+  const images = Array.from(
+    new Set(
+      [
+        ...(Array.isArray(product.images) ? product.images : []),
+        product.image,
+      ]
+        .filter(
+          (image): image is string =>
+            typeof image === "string" && image.trim().length > 0,
+        )
+        .map((image) => image.trim()),
+    ),
+  );
+  const selectedIndex =
+    imageSelection.productId === product._id ? imageSelection.index : 0;
+  const selectedImage = images[selectedIndex] ?? images[0] ?? null;
 
   const increaseQuantity = () => {
     if (quantity < product.stock) {
@@ -89,40 +106,55 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
 
           <div className="grid grid-cols-[72px_1fr] gap-3 sm:grid-cols-[90px_1fr]">
             {/* Thumbnails */}
-            <div className="flex flex-col gap-2">
-              {images.map((image, index) => (
-                <button
-                  key={`${image}-${index}`}
-                  type="button"
-                  onClick={() => setSelectedImage(image)}
-                  aria-label={`Voir l'image ${index + 1}`}
-                  className={`relative aspect-[3/4] overflow-hidden border transition-all duration-300 ${
-                    selectedImage === image && index === 0
-                      ? "border-black"
-                      : "border-transparent"
-                  }`}
-                >
-                  <Image
-                    src={image}
-                    alt={`${product.name} ${index + 1}`}
-                    fill
-                    sizes="90px"
-                    className="object-cover"
-                  />
-                </button>
-              ))}
-            </div>
+            {images.length > 0 && (
+              <div className="flex flex-col gap-2">
+                {images.map((image, index) => (
+                  <button
+                    key={image}
+                    type="button"
+                    onClick={() =>
+                      setImageSelection({ productId: product._id, index })
+                    }
+                    aria-label={`Voir l'image ${index + 1}`}
+                    aria-pressed={selectedIndex === index}
+                    className={`relative aspect-[3/4] overflow-hidden border transition-all duration-300 ${
+                      selectedIndex === index
+                        ? "border-black"
+                        : "border-transparent"
+                    }`}
+                  >
+                    <Image
+                      src={image}
+                      alt={`${product.name} ${index + 1}`}
+                      fill
+                      sizes="(max-width: 640px) 72px, 90px"
+                      className="object-cover"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
 
             {/* Main Image */}
-            <div className="relative aspect-[3/4] overflow-hidden bg-[#C8C5C0]">
-              <Image
-                src={selectedImage}
-                alt={product.name}
-                fill
-                priority
-                sizes="(max-width: 1024px) 90vw, 50vw"
-                className="object-cover object-top transition-transform duration-700 hover:scale-[1.02]"
-              />
+            <div
+              className={`relative aspect-[3/4] overflow-hidden bg-[#C8C5C0] ${
+                images.length === 0 ? "col-span-2 flex items-center justify-center" : ""
+              }`}
+            >
+              {selectedImage ? (
+                <Image
+                  src={selectedImage}
+                  alt={product.name}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 90vw, 50vw"
+                  className="object-cover object-top transition-transform duration-700 hover:scale-[1.02]"
+                />
+              ) : (
+                <p className="font-inter text-[9px] uppercase tracking-[0.2em] text-black/40">
+                  Image indisponible
+                </p>
+              )}
 
               {/* Category */}
               <div className="absolute left-4 top-4">
@@ -250,35 +282,6 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                 {isAddingToCart ? "Ajout..." : "Ajouter au panier"}
               </button>
 
-              {/* Wishlist */}
-              <button
-                type="button"
-                onClick={() => setIsFavorite(!isFavorite)}
-                aria-label="Ajouter aux favoris"
-                className={`
-                  flex
-                  min-h-12
-                  w-full
-                  items-center
-                  justify-center
-                  border
-                  border-black/15
-                  transition-all
-                  duration-300
-                  sm:w-14
-                  ${
-                    isFavorite
-                      ? "bg-black text-white"
-                      : "bg-transparent text-black hover:bg-black hover:text-white"
-                  }
-                `}
-              >
-                <Heart
-                  className="h-4 w-4"
-                  strokeWidth={1.2}
-                  fill={isFavorite ? "currentColor" : "none"}
-                />
-              </button>
             </div>
 
             {/* Additional information */}

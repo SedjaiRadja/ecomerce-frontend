@@ -32,7 +32,7 @@ export default function ContactPage() {
   return (
     <main className="min-h-screen overflow-hidden bg-[#F8F6F2] text-[#292722]">
       {/* HERO */}
-      <section className="relative border-b border-[#E8E2D9] px-5 pb-14 pt-16 sm:px-10 sm:pb-20 sm:pt-24 lg:px-16 lg:pt-28">
+      <section className="relative border-b border-[#E8E2D9] px-5 pb-14 pt-20 sm:px-10 sm:pb-20 sm:pt-28 lg:px-16 lg:pt-32">
         <div className="absolute right-[8%] top-16 hidden h-32 w-32 rounded-full border border-[#B49A78]/30 lg:block" />
         <div className="absolute right-[11%] top-[4.7rem] hidden h-20 w-20 rounded-full border border-[#B49A78]/20 lg:block" />
 

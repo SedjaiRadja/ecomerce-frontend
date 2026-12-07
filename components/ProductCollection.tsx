@@ -154,6 +154,23 @@ export default function ProductCollection({ genre }: ProductCollectionProps) {
     return result;
   }, [products, selectedGenre, availability, priceRange, sortBy, search]);
 
+  const updateSearchQuery = (value: string) => {
+    const params = new URLSearchParams(window.location.search);
+
+    if (value) {
+      params.set("search", value);
+    } else {
+      params.delete("search");
+    }
+
+    const query = params.toString();
+    window.history.replaceState(
+      null,
+      "",
+      query ? `${window.location.pathname}?${query}` : window.location.pathname,
+    );
+  };
+
   const resetFilters = () => {
     setManualGenre(null);
     setAvailability("Toutes");
@@ -253,7 +270,7 @@ export default function ProductCollection({ genre }: ProductCollectionProps) {
             <input
               type="search"
               value={search}
-              readOnly
+              onChange={(event) => updateSearchQuery(event.target.value)}
               placeholder="Rechercher une pièce..."
               aria-label="Rechercher un produit"
               className="w-full border-b border-[#CFC7BC] bg-transparent py-3 pr-9 text-sm outline-none"
@@ -262,7 +279,7 @@ export default function ProductCollection({ genre }: ProductCollectionProps) {
             {search && (
               <button
                 type="button"
-                onClick={() => router.replace("/products")}
+                onClick={() => updateSearchQuery("")}
                 aria-label="Effacer la recherche"
                 className="absolute right-0 top-3 text-[#777168] hover:text-[#292722]"
               >

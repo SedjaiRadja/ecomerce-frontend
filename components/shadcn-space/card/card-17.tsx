@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Heart, ShoppingBag, ArrowUpRight } from "lucide-react";
+import { ShoppingBag, ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useCart } from "@/components/CartProvider";
 
@@ -30,7 +30,6 @@ export default function EcommerceProductCard({
 }: EcommerceProductCardProps) {
   const { addToCart } = useCart();
 
-  const [isWishlisted, setIsWishlisted] = useState(false);
   const [adding, setAdding] = useState(false);
   const [added, setAdded] = useState(false);
   const [error, setError] = useState(false);
@@ -83,24 +82,6 @@ export default function EcommerceProductCard({
           </span>
         )}
 
-        <button
-          type="button"
-          aria-label={
-            isWishlisted ? "Retirer des favoris" : "Ajouter aux favoris"
-          }
-          aria-pressed={isWishlisted}
-          onClick={() => setIsWishlisted((value) => !value)}
-          className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-[#F8F6F2]/95 text-[#292722] transition-all duration-200 hover:bg-white sm:right-3 sm:top-3 sm:h-9 sm:w-9"
-        >
-          <Heart
-            className={cn(
-              "h-4 w-4 transition-colors",
-              isWishlisted ? "fill-[#292722] text-[#292722]" : "text-[#292722]",
-            )}
-            strokeWidth={1.4}
-          />
-        </button>
-
         <Link
           href={`/products/${product._id}`}
           aria-label={`Découvrir ${product.name}`}
@@ -136,7 +117,7 @@ export default function EcommerceProductCard({
       </CardContent>
 
       {/* Aligned footer */}
-      <CardFooter className="mt-auto flex-col items-stretch gap-2 px-1.5 pb-1 sm:gap-2.5 sm:px-3 sm:pb-1">
+      <CardFooter className="mt-auto flex-col items-stretch gap-2 px-1.5 pb-4 sm:gap-2.5 sm:px-3 sm:pb-5">
         <Button
           type="button"
           onClick={handleAddToCart}

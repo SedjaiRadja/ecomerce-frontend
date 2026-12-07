@@ -8,7 +8,8 @@ type Product = {
   name: string;
   description: string;
   price: number;
-  image: string;
+  image?: string | null;
+  images?: (string | null)[] | null;
   category: string;
   stock: number;
 };

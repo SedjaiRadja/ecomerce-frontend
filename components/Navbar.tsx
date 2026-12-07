@@ -5,15 +5,16 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { Search, Heart, User, ShoppingBag, Menu, X } from "lucide-react";
+import { Search, User, ShoppingBag, Menu, X } from "lucide-react";
 import type { CartUpdatedDetail } from "@/components/CartProvider";
 
 const NAV_LINKS = [
   { label: "Homme", href: "/products?genre=homme" },
   { label: "Femme", href: "/products?genre=femme" },
   { label: "Enfants", href: "/products?genre=enfant" },
-  { label: "Collections", href: "/collections" },
+  { label: "Collections", href: "/products" },
   { label: "Contact", href: "/contact" },
+  { label: "À propos", href: "/about" },
 ] as const;
 
 export default function Navbar() {
@@ -27,7 +28,7 @@ export default function Navbar() {
 
   const refreshCartCount = useCallback(async () => {
     try {
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, "");
 
       if (!apiUrl) {
         console.error("NEXT_PUBLIC_API_URL is not configured.");
@@ -259,15 +260,6 @@ export default function Navbar() {
               </AnimatePresence>
             </div>
 
-            {/* Wishlist */}
-            <Link
-              href="/wishlist"
-              aria-label="Liste de souhaits"
-              className={iconButtonClass}
-            >
-              <Heart className="h-[19px] w-[19px]" strokeWidth={1.5} />
-            </Link>
-
             {/* Login */}
             <Link
               href="/login"
@@ -483,18 +475,6 @@ export default function Navbar() {
 
                 {/* Secondary Actions */}
                 <div className="flex flex-wrap gap-x-6 gap-y-4 pt-5">
-                  <Link
-                    href="/wishlist"
-                    className="flex items-center gap-2 font-inter text-xs text-[#292722]/80 transition-colors hover:text-[#B49A78]"
-                    onClick={() => {
-                      setOpen(false);
-                      setSearchOpen(false);
-                    }}
-                  >
-                    <Heart size={17} strokeWidth={1.5} />
-                    Favoris
-                  </Link>
-
                   <Link
                     href="/login"
                     className="flex items-center gap-2 font-inter text-xs text-[#292722]/80 transition-colors hover:text-[#B49A78]"
