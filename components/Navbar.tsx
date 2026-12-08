@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Search, User, ShoppingBag, Menu, X } from "lucide-react";
 import type { CartUpdatedDetail } from "@/components/CartProvider";
@@ -20,11 +20,41 @@ const NAV_LINKS = [
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
+  const searchParams = useSearchParams();
+
+  const currentGenre = searchParams.get("genre");
 
   const [open, setOpen] = useState(false);
   const [cartCount, setCartCount] = useState(0);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
+
+  // Determine which navigation link is active
+  const isNavLinkActive = (href: string) => {
+    const [baseHref, queryString] = href.split("?");
+
+    if (pathname !== baseHref) return false;
+
+    // Handle product categories
+    if (baseHref === "/products") {
+      const genre = new URLSearchParams(queryString || "").get("genre");
+
+      return genre ? currentGenre === genre : !currentGenre;
+    }
+
+    return true;
+  };
+
+  const getNavLinkClass = (href: string) => {
+    const isActive = isNavLinkActive(href);
+
+    return [
+      "group relative whitespace-nowrap py-2 font-inter text-[13px] font-medium transition-colors duration-200",
+      isActive
+        ? "text-[#292722] after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:bg-[#B49A78]"
+        : "text-[#292722]/70 hover:text-[#292722]",
+    ].join(" ");
+  };
 
   const refreshCartCount = useCallback(async () => {
     try {
@@ -124,21 +154,6 @@ export default function Navbar() {
   const searchInputClass =
     "min-w-0 flex-1 bg-transparent font-inter text-sm text-[#292722] outline-none placeholder:text-[#292722]/55";
 
-  const getNavLinkClass = (href: string) => {
-    const baseHref = href.split("?")[0];
-
-    const isActive =
-      pathname === baseHref ||
-      (baseHref === "/products" && pathname.startsWith("/products"));
-
-    return [
-      "group relative whitespace-nowrap py-2 font-inter text-[13px] font-medium transition-colors duration-200",
-      isActive
-        ? "text-[#292722] after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:bg-[#B49A78]"
-        : "text-[#292722]/70 hover:text-[#292722]",
-    ].join(" ");
-  };
-
   return (
     <>
       <motion.header
@@ -174,13 +189,7 @@ export default function Navbar() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  aria-current={
-                    pathname === link.href.split("?")[0] ||
-                    (link.href.startsWith("/products") &&
-                      pathname.startsWith("/products"))
-                      ? "page"
-                      : undefined
-                  }
+                  aria-current={isNavLinkActive(link.href) ? "page" : undefined}
                   className={getNavLinkClass(link.href)}
                 >
                   {link.label}
@@ -385,7 +394,6 @@ export default function Navbar() {
 
                     {searchQuery.trim() && (
                       <>
-                        {/* Submit Search */}
                         <button
                           type="submit"
                           disabled={!searchQuery.trim()}
@@ -394,7 +402,6 @@ export default function Navbar() {
                           OK
                         </button>
 
-                        {/* Clear Input */}
                         <button
                           type="button"
                           onClick={() => setSearchQuery("")}
@@ -406,7 +413,6 @@ export default function Navbar() {
                       </>
                     )}
 
-                    {/* Close Search Only */}
                     <button
                       type="button"
                       onClick={() => {
@@ -436,12 +442,7 @@ export default function Navbar() {
                 {/* Main Links */}
                 <ul className="font-inter">
                   {NAV_LINKS.map((link) => {
-                    const baseHref = link.href.split("?")[0];
-
-                    const isActive =
-                      pathname === baseHref ||
-                      (baseHref === "/products" &&
-                        pathname.startsWith("/products"));
+                    const isActive = isNavLinkActive(link.href);
 
                     return (
                       <li key={link.href}>
