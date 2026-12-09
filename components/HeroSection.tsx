@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 
 const HeroSection = () => {
   return (
-    <section className="relative mt-[var(--navbar-height)] h-[calc(100dvh-var(--navbar-height))] w-full overflow-hidden bg-ivory">
+    <section className="relative mt-[var(--navbar-height)] h-[calc(100dvh-var(--navbar-height))] w-full overflow-hidden bg-[#F8F6F2]">
       <h1 className="absolute inset-0 z-0 flex items-center justify-center whitespace-nowrap font-playfair text-[42vw] font-bold leading-none tracking-[-0.08em] text-charcoal md:text-[24vw]">
         ALLURE
       </h1>
@@ -48,16 +48,14 @@ const HeroSection = () => {
           </div>
         </div>
 
-        <div className="absolute left-6 top-[calc(50%_+_30vw)] sm:left-10 md:top-[calc(50%_+_18vw)] lg:left-16">
+        <div className="absolute bottom-[3vh] left-6 flex flex-col items-start gap-1 sm:left-10 lg:left-16">
           <p className="max-w-xs font-playfair text-lg font-medium leading-tight text-charcoal/75 sm:text-xl lg:text-2xl">
             L’élégance au quotidien.
           </p>
-        </div>
 
-        <div className="absolute bottom-[3vh] left-6 sm:left-10 lg:left-16">
           <Link
             href="/products"
-            className="group relative inline-flex items-center pl-6 pr-2 py-4 font-inter text-sm tracking-[0.04em] text-charcoal"
+            className="group relative inline-flex items-center justify-center mt-4 px-6 py-4 font-inter text-sm tracking-[0.04em] text-charcoal"
           >
             {/* Outer circle */}
             <span className="absolute inset-0 rounded-full border border-charcoal/70 transition-transform duration-300 ease-linear group-hover:scale-0" />
@@ -68,7 +66,7 @@ const HeroSection = () => {
             </span>
 
             {/* Arrow circle */}
-            <span className="absolute left-full top-1/2 flex h-8 w-8 -translate-y-1/2 translate-x-0 items-center justify-center rounded-full bg-charcoal opacity-0 transition-all duration-300 ease-out group-hover:translate-x-2 group-hover:opacity-100">
+            <span className="absolute left-full top-1/2 flex h-8 w-8 -translate-y-1/2 translate-x-0 items-center justify-center rounded-full bg-[#B49A78] opacity-0 transition-all duration-300 ease-out group-hover:translate-x-2 group-hover:opacity-100">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 21 12"
